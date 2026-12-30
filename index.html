@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A lightweight B2B lead pipeline CRM with a kanban board, drag and drop stages, search, filters, and pipeline value totals in BDT." />
+  <title>B2B Lead Pipeline CRM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+        </div>
+        <div>
+          <h1>B2B Lead Pipeline CRM</h1>
+          <p>A mini CRM for business development teams. Track every lead from first contact to closed deal.</p>
+        </div>
+      </div>
+      <button id="addLeadBtn" class="btn btn-primary" type="button">+ Add Lead</button>
+    </div>
+
+    <section class="stats" aria-label="Pipeline summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Pipeline Value</span>
+        <strong id="statTotalValue" class="stat-value">BDT 0</strong>
+        <span class="stat-hint">All stages except Lost</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Active Leads</span>
+        <strong id="statActiveLeads" class="stat-value">0</strong>
+        <span class="stat-hint">New through Negotiation</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Won Value</span>
+        <strong id="statWonValue" class="stat-value stat-won">BDT 0</strong>
+        <span class="stat-hint" id="statWonCount">0 deals won</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Win Rate</span>
+        <strong id="statWinRate" class="stat-value">0%</strong>
+        <span class="stat-hint">Won out of Won and Lost</span>
+      </article>
+    </section>
+  </header>
+
+  <main class="main">
+    <section class="toolbar" aria-label="Search and filters">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Search company, contact, email, or notes..." aria-label="Search leads" />
+      </div>
+      <label class="filter-field">
+        <span>Source</span>
+        <select id="sourceFilter" aria-label="Filter by source">
+          <option value="all">All sources</option>
+        </select>
+      </label>
+      <label class="filter-field">
+        <span>Stage</span>
+        <select id="stageFilter" aria-label="Filter by stage">
+          <option value="all">All stages</option>
+        </select>
+      </label>
+      <button id="clearFiltersBtn" class="btn btn-ghost" type="button">Clear filters</button>
+      <button id="resetDataBtn" class="btn btn-ghost" type="button">Reset sample data</button>
+      <span id="resultCount" class="result-count" role="status"></span>
+    </section>
+
+    <p class="board-hint">Tip: drag a card to another column, or use the arrow buttons on a card to move it one stage at a time. All changes are saved automatically in your browser.</p>
+
+    <section id="board" class="board" aria-label="Lead pipeline board"></section>
+  </main>
+
+  <footer class="app-footer">
+    <p>B2B Lead Pipeline CRM - Built with HTML, CSS, and vanilla JavaScript. Data is stored locally in your browser.</p>
+  </footer>
+
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Lead</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="leadForm" novalidate>
+        <input type="hidden" id="leadId" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Company *</span>
+            <input id="companyInput" type="text" placeholder="e.g. Dhaka Retail Group" required />
+          </label>
+          <label class="field">
+            <span>Contact person *</span>
+            <input id="contactInput" type="text" placeholder="e.g. Ayesha Rahman" required />
+          </label>
+          <label class="field">
+            <span>Email *</span>
+            <input id="emailInput" type="email" placeholder="name@company.com" required />
+          </label>
+          <label class="field">
+            <span>Deal value (BDT) *</span>
+            <input id="valueInput" type="number" min="0" step="1000" placeholder="e.g. 450000" required />
+          </label>
+          <label class="field">
+            <span>Source</span>
+            <select id="sourceInput"></select>
+          </label>
+          <label class="field">
+            <span>Stage</span>
+            <select id="stageInput"></select>
+          </label>
+          <label class="field field-wide">
+            <span>Notes</span>
+            <textarea id="notesInput" rows="3" placeholder="Key needs, next step, decision timeline..."></textarea>
+          </label>
+        </div>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button id="cancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="saveLeadBtn">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
